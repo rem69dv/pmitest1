@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PMI 知識レベル診断｜M&A PMIコンサルティング</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --white:#ffffff;
+  --off:#fafaf9;
+  --bg:#f5f4f1;
+  --navy:#0d1f3c;
+  --navy2:#1a3458;
+  --gold:#b8912a;
+  --gold-lt:#fdf6e3;
+  --blue:#1652a0;
+  --blue-lt:#eef4fc;
+  --teal:#0e6e58;
+  --teal-lt:#e8f5f1;
+  --coral:#b03a1e;
+  --coral-lt:#fdf0ec;
+  --border:#e5e3de;
+  --border2:#ccc9c2;
+  --text:#1a1917;
+  --text2:#585550;
+  --text3:#9a9790;
+  --r-sm:6px;
+  --r-md:10px;
+  --r-lg:16px;
+  --r-xl:20px;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shadow:0 4px 16px rgba(0,0,0,.08),0 1px 4px rgba(0,0,0,.04);
+  --shadow-lg:0 12px 40px rgba(0,0,0,.12),0 2px 8px rgba(0,0,0,.06);
+}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  line-height:1.6;
+}
+
+/* ── HEADER ── */
+.site-header{
+  background:var(--navy);
+  padding:.875rem 1.5rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 2px 12px rgba(0,0,0,.2);
+}
+.header-logo{
+  font-size:13px;
+  font-weight:700;
+  color:var(--white);
+  letter-spacing:.06em;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.header-logo-accent{color:var(--gold);}
+.header-badge{
+  font-size:10px;
+  font-weight:700;
+  color:var(--navy);
+  background:var(--gold);
+  padding:3px 8px;
+  border-radius:4px;
+  letter-spacing:.04em;
+}
+
+/* ── LAYOUT ── */
+.wrap{max-width:720px;margin:0 auto;padding:2.5rem 1.25rem 5rem}
+@media(max-width:520px){.wrap{padding:1.5rem .875rem 4rem}}
+
+/* ── SCREENS ── */
+.screen{display:none}.screen.active{display:block}
+
+/* ── CARD ── */
+.card{
+  background:var(--white);
+  border-radius:var(--r-xl);
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.card-head{
+  background:var(--navy);
+  padding:2rem 2rem 1.75rem;
+  position:relative;
+  overflow:hidden;
+}
+.card-head::after{
+  content:'';
+  position:absolute;
+  top:-60px;right:-60px;
+  width:180px;height:180px;
+  border-radius:50%;
+  background:rgba(184,145,42,.12);
+  pointer-events:none;
+}
+.card-head::before{
+  content:'';
+  position:absolute;
+  bottom:-40px;left:40px;
+  width:120px;height:120px;
+  border-radius:50%;
+  background:rgba(255,255,255,.04);
+  pointer-events:none;
+}
+.card-body{padding:2rem 2rem 2.25rem}
+@media(max-width:520px){
+  .card-head{padding:1.5rem 1.25rem 1.25rem}
+  .card-body{padding:1.5rem 1.25rem 1.75rem}
+}
+
+/* ── TYPOGRAPHY ── */
+.eyebrow{
+  font-size:11px;font-weight:700;
+  letter-spacing:.14em;
+  color:var(--gold);
+  text-transform:uppercase;
+  margin-bottom:.75rem;
+}
+.title-lg{
+  font-size:28px;font-weight:800;
+  color:var(--white);
+  line-height:1.2;
+  margin-bottom:.5rem;
+}
+@media(max-width:520px){.title-lg{font-size:22px}}
+.title-sub{
+  font-size:14px;
+  color:rgba(255,255,255,.65);
+  line-height:1.7;
+}
+.section-label{
+  font-size:11px;font-weight:700;
+  letter-spacing:.08em;
+  color:var(--text3);
+  text-transform:uppercase;
+  margin-bottom:.625rem;
+}
+.body-text{font-size:14px;color:var(--text2);line-height:1.8;}
+
+/* ── TAGS ── */
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.625rem}
+.tag{
+  font-size:11px;font-weight:600;
+  padding:3px 10px;border-radius:20px;letter-spacing:.02em;
+}
+.tag-g{background:rgba(255,255,255,.12);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.15)}
+
+/* ── DIVIDER ── */
+.divider{height:1px;background:var(--border);margin:1.5rem 0}
+
+/* ── INTRO INFO BOX ── */
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.75rem}
+.info-card{background:var(--off);border:1px solid var(--border);border-radius:var(--r-md);padding:.875rem;text-align:center}
+.info-val{font-size:22px;font-weight:800;color:var(--navy)}
+.info-lbl{font-size:11px;color:var(--text3);margin-top:2px}
+
+/* ── FORM ── */
+.form-group{margin-bottom:1.125rem}
+.form-label{font-size:13px;font-weight:700;color:var(--text);margin-bottom:.375rem;display:block}
+.form-label span{color:var(--coral);margin-left:2px}
+.form-input{
+  width:100%;
+  padding:.75rem .875rem;
+  border:1.5px solid var(--border2);
+  border-radius:var(--r-md);
+  font-size:14px;
+  color:var(--text);
+  background:var(--white);
+  font-family:inherit;
+  transition:border-color .15s,box-shadow .15s;
+  outline:none;
+}
+.form-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,82,160,.1)}
+.form-input::placeholder{color:var(--text3)}
+
+/* ── PRIVACY NOTE ── */
+.privacy-note{
+  background:var(--off);border:1px solid var(--border);
+  border-radius:var(--r-sm);
+  padding:.75rem 1rem;
+  font-size:12px;color:var(--text3);line-height:1.65;
+  margin-bottom:1.5rem;
+}
+
+/* ── BUTTONS ── */
+.btn-primary{
+  width:100%;padding:.95rem;
+  background:var(--navy);
+  color:var(--white);
+  border:none;border-radius:var(--r-md);
+  font-size:15px;font-weight:700;
+  cursor:pointer;transition:background .15s,transform .1s;
+  font-family:inherit;letter-spacing:.03em;
+  position:relative;overflow:hidden;
+}
+.btn-primary::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(184,145,42,.15),transparent);
+}
+.btn-primary:hover{background:var(--navy2)}
+.btn-primary:active{transform:scale(.99)}
+.btn-primary:disabled{opacity:.5;cursor:not-allowed}
+
+.btn-ghost{
+  flex:1;padding:.75rem;
+  border:1.5px solid var(--border2);
+  border-radius:var(--r-md);
+  font-size:13px;font-weight:700;
+  cursor:pointer;background:var(--white);color:var(--text);
+  transition:all .15s;font-family:inherit;
+}
+.btn-ghost:hover{background:var(--off);border-color:var(--border2)}
+.btn-row{display:flex;gap:10px;margin-top:1.25rem}
+
+/* ── PROGRESS ── */
+.prog-wrap{
+  background:rgba(255,255,255,.15);
+  border-radius:3px;height:3px;
+  margin-bottom:1.75rem;overflow:hidden;
+}
+.prog-bar{height:100%;background:var(--gold);border-radius:3px;transition:width .4s ease}
+
+/* ── QUIZ META ── */
+.q-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.q-num{font-size:12px;font-weight:700;color:rgba(255,255,255,.6)}
+.q-cat-badge{
+  font-size:11px;font-weight:700;
+  padding:3px 10px;border-radius:20px;
+  background:rgba(184,145,42,.2);
+  color:var(--gold);border:1px solid rgba(184,145,42,.3);
+}
+
+/* ── QUESTION ── */
+.q-text{
+  font-size:17px;font-weight:600;
+  color:var(--white);
+  line-height:1.6;
+  margin-bottom:.5rem;
+}
+@media(max-width:520px){.q-text{font-size:15px}}
+
+/* ── CHOICES ── */
+.choices{display:flex;flex-direction:column;gap:9px;margin-bottom:1.125rem;padding:0 2rem 0;
+}
+@media(max-width:520px){.choices{padding:0 1.25rem 0}}
+.choice{
+  width:100%;
+  background:var(--white);border:1.5px solid var(--border);
+  border-radius:var(--r-md);
+  padding:.825rem 1rem;
+  cursor:pointer;font-size:14px;color:var(--text);
+  transition:all .15s;
+  display:flex;align-items:flex-start;gap:10px;
+  line-height:1.55;text-align:left;font-family:inherit;
+  box-shadow:var(--shadow-sm);
+}
+.choice:hover:not(.locked){border-color:var(--blue);background:var(--blue-lt);box-shadow:none}
+.choice.correct{border-color:var(--teal);background:var(--teal-lt);color:var(--teal);box-shadow:none}
+.choice.wrong{border-color:var(--coral);background:var(--coral-lt);color:var(--coral);box-shadow:none}
+.choice.reveal{border-color:var(--teal);background:var(--teal-lt);color:var(--teal);box-shadow:none}
+.ch-lbl{
+  width:24px;height:24px;border-radius:50%;
+  border:1.5px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;flex-shrink:0;margin-top:1px;color:var(--text2);
+}
+.choice.correct .ch-lbl{background:var(--teal);color:#fff;border-color:var(--teal)}
+.choice.wrong .ch-lbl{background:var(--coral);color:#fff;border-color:var(--coral)}
+.choice.reveal .ch-lbl{background:var(--teal);color:#fff;border-color:var(--teal)}
+
+/* ── EXPLANATION ── */
+.exp-wrap{padding:0 2rem 0}
+@media(max-width:520px){.exp-wrap{padding:0 1.25rem 0}}
+.exp-box{
+  display:none;
+  background:var(--off);border:1px solid var(--border);
+  border-left:3px solid var(--gold);
+  border-radius:0 var(--r-sm) var(--r-sm) 0;
+  padding:.875rem 1rem;
+  font-size:13px;color:var(--text2);line-height:1.8;
+  margin-bottom:1.125rem;
+}
+.exp-box.show{display:block}
+.exp-label{font-size:10px;font-weight:700;color:var(--gold);letter-spacing:.08em;margin-bottom:.35rem;text-transform:uppercase}
+
+/* ── NAV ── */
+.nav-wrap{padding:0 2rem 2rem}
+@media(max-width:520px){.nav-wrap{padding:0 1.25rem 1.5rem}}
+.nav-inner{display:flex;gap:10px}
+.btn-skip{
+  padding:.7rem 1.25rem;
+  border:1.5px solid var(--border2);border-radius:var(--r-md);
+  font-size:13px;font-weight:700;cursor:pointer;
+  background:var(--white);color:var(--text2);
+  transition:all .15s;font-family:inherit;white-space:nowrap;
+}
+.btn-skip:hover{background:var(--off)}
+.btn-next{
+  flex:1;padding:.7rem;
+  background:var(--navy);color:var(--white);
+  border:none;border-radius:var(--r-md);
+  font-size:14px;font-weight:700;cursor:pointer;
+  transition:background .15s;font-family:inherit;
+}
+.btn-next:hover{background:var(--navy2)}
+
+/* ── RESULT ── */
+.result-hero{
+  background:var(--navy);
+  padding:2.25rem 2rem;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.result-hero::after{
+  content:'';position:absolute;
+  top:-80px;right:-80px;
+  width:220px;height:220px;border-radius:50%;
+  background:rgba(184,145,42,.1);pointer-events:none;
+}
+.score-ring{
+  width:110px;height:110px;border-radius:50%;
+  border:3px solid var(--gold);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  margin:0 auto 1.125rem;
+  background:rgba(255,255,255,.04);
+  position:relative;z-index:1;
+}
+.score-pct{font-size:30px;font-weight:800;color:var(--gold);line-height:1}
+.score-frac{font-size:12px;color:rgba(255,255,255,.5);margin-top:3px}
+.result-title{font-size:22px;font-weight:800;color:var(--white);margin-bottom:.4rem}
+.result-sub{font-size:14px;color:rgba(255,255,255,.6);line-height:1.65}
+.result-name{
+  font-size:13px;color:rgba(255,255,255,.5);
+  margin-top:.75rem;font-weight:500;
+}
+
+/* ── LEVEL BADGE ── */
+.level-wrap{padding:1.5rem 2rem;border-bottom:1px solid var(--border)}
+@media(max-width:520px){.level-wrap{padding:1.25rem}}
+.level-card{
+  border-radius:var(--r-lg);
+  padding:1.25rem 1.375rem;
+  display:flex;align-items:flex-start;gap:.875rem;
+}
+.level-icon{font-size:28px;flex-shrink:0;margin-top:2px}
+.level-title{font-size:16px;font-weight:800;margin-bottom:.25rem}
+.level-desc{font-size:13px;line-height:1.7;color:var(--text2)}
+.level-lv1{background:#fdf0ec;border:1px solid #f5c5b7}
+.level-lv1 .level-title{color:var(--coral)}
+.level-lv2{background:#fdf6e3;border:1px solid #f0d990}
+.level-lv2 .level-title{color:#7a5a00}
+.level-lv3{background:var(--blue-lt);border:1px solid #c0d8f5}
+.level-lv3 .level-title{color:var(--blue)}
+.level-lv4{background:var(--teal-lt);border:1px solid #b0dfd3}
+.level-lv4 .level-title{color:var(--teal)}
+.level-lv5{background:#1a1917;border:1px solid #333}
+.level-lv5 .level-title{color:var(--gold)}
+.level-lv5 .level-desc{color:rgba(255,255,255,.55)}
+
+/* ── STAT ── */
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:1.25rem 2rem}
+@media(max-width:520px){.stat-row{padding:1rem 1.25rem}}
+.stat-card{background:var(--off);border:1px solid var(--border);border-radius:var(--r-md);padding:.75rem;text-align:center}
+.stat-val{font-size:22px;font-weight:800;color:var(--text)}
+.stat-lbl{font-size:11px;color:var(--text3);margin-top:2px}
+
+/* ── CAT BARS ── */
+.cat-section{padding:0 2rem 1.5rem}
+@media(max-width:520px){.cat-section{padding:0 1.25rem 1.25rem}}
+.cat-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.cat-name{font-size:12px;color:var(--text2);width:110px;flex-shrink:0}
+.bar-wrap{flex:1;background:var(--border);border-radius:3px;height:7px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;background:var(--navy);transition:width .7s ease}
+.bar-pct{font-size:12px;font-weight:700;color:var(--text);width:32px;text-align:right}
+
+/* ── CTA SECTION ── */
+.cta-section{
+  background:var(--navy);
+  padding:1.5rem 2rem;
+  display:flex;flex-direction:column;gap:.75rem;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+@media(max-width:520px){.cta-section{padding:1.25rem}}
+.cta-note{font-size:13px;color:rgba(255,255,255,.5);text-align:center;margin-top:.25rem}
+
+/* ── REVIEW ── */
+.review-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--r-md);padding:1rem;margin-bottom:10px;
+  box-shadow:var(--shadow-sm);
+}
+.rv-q{font-size:13px;font-weight:600;color:var(--text);margin-bottom:.5rem;line-height:1.55}
+.rv-row{display:flex;gap:7px;align-items:flex-start;margin-bottom:3px}
+.rv-tag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;flex-shrink:0;margin-top:1px}
+.rv-ng{background:var(--coral-lt);color:var(--coral)}
+.rv-ok{background:var(--teal-lt);color:var(--teal)}
+.rv-ans{font-size:12px;color:var(--text2);line-height:1.5}
+.rv-exp{font-size:12px;color:var(--text2);margin-top:.5rem;padding-top:.5rem;border-top:1px solid var(--border);line-height:1.7}
+
+/* ── STATUS ── */
+.send-status{
+  text-align:center;padding:.875rem;border-radius:var(--r-md);
+  font-size:13px;font-weight:600;
+}
+.send-ok{background:var(--teal-lt);color:var(--teal);border:1px solid #b0dfd3}
+.send-fail{background:var(--coral-lt);color:var(--coral);border:1px solid #f5c5b7}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-logo">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+      <rect width="18" height="18" rx="4" fill="#b8912a"/>
+      <path d="M4 9h10M9 4v10" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <span>M&A <span class="header-logo-accent">PMI</span> Consulting</span>
+  </div>
+  <div class="header-badge">ASSESSMENT</div>
+</header>
+
+<div class="wrap">
+
+<!-- ══ SCREEN: INTRO ══ -->
+<div id="s-intro" class="screen active">
+<div class="card">
+  <div class="card-head">
+    <p class="eyebrow">PMI Knowledge Assessment</p>
+    <h1 class="title-lg">PMI 知識レベル<br>診断テスト</h1>
+    <p class="title-sub">M&AおよびPMIに関する重要知識を測定し、<br>最適なコンサルティングプランをご提案します。</p>
+  </div>
+  <div class="card-body">
+    <div class="info-grid">
+      <div class="info-card"><div class="info-val">18問</div><div class="info-lbl">出題数</div></div>
+      <div class="info-card"><div class="info-val">約10分</div><div class="info-lbl">所要時間</div></div>
+      <div class="info-card"><div class="info-val">5段階</div><div class="info-lbl">評価レベル</div></div>
+    </div>
+    <div class="body-text" style="margin-bottom:1.625rem">
+      本テストはM&A後の統合支援（PMI）コンサルティング受講前に、現在の知識水準を客観的に把握するためのアセスメントです。M&Aプロセスの基礎から、クロージング後の統合実務・組織融合・シナジー実現まで幅広く出題します。<br><br>
+      回答結果は担当コンサルタントと共有され、最適なプログラム設計に活用されます。
+    </div>
+    <div class="divider"></div>
+    <p class="section-label" style="margin-bottom:1rem">受講者情報の入力</p>
+    <div class="form-group">
+      <label class="form-label" for="inp-name">お名前<span>*</span></label>
+      <input class="form-input" id="inp-name" type="text" placeholder="山田 太郎" autocomplete="name">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="inp-company">会社名<span>*</span></label>
+      <input class="form-input" id="inp-company" type="text" placeholder="株式会社〇〇" autocomplete="organization">
+    </div>
+    <div class="privacy-note">
+      🔒 入力いただいた情報および診断結果は、担当コンサルタントに共有されます。第三者への提供は行いません。
+    </div>
+    <button class="btn-primary" id="btn-start" onclick="handleStart()">診断を開始する →</button>
+  </div>
+</div>
+</div>
+
+<!-- ══ SCREEN: QUIZ ══ -->
+<div id="s-quiz" class="screen">
+<div class="card">
+  <div class="card-head">
+    <div class="prog-wrap"><div class="prog-bar" id="prog"></div></div>
+    <div class="q-meta">
+      <span class="q-num" id="qnum"></span>
+      <span class="q-cat-badge" id="qcat"></span>
+    </div>
+    <div class="q-text" id="qtext"></div>
+  </div>
+  <div class="choices" id="choices"></div>
+  <div class="exp-wrap">
+    <div class="exp-box" id="expbox">
+      <div class="exp-label">解説</div>
+      <div id="exptext"></div>
+    </div>
+  </div>
+  <div class="nav-wrap">
+    <div class="nav-inner">
+      <button class="btn-skip" id="btn-skip" onclick="doSkip()">スキップ</button>
+      <button class="btn-next" id="btn-next" onclick="doNext()" style="display:none">次の問題 →</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══ SCREEN: RESULT ══ -->
+<div id="s-result" class="screen">
+<div class="card">
+  <div class="result-hero">
+    <div class="score-ring">
+      <div class="score-pct" id="r-pct"></div>
+      <div class="score-frac" id="r-frac"></div>
+    </div>
+    <div class="result-title" id="r-title"></div>
+    <div class="result-sub" id="r-sub"></div>
+    <div class="result-name" id="r-name"></div>
+  </div>
+
+  <div class="level-wrap">
+    <div class="level-card" id="level-card">
+      <div class="level-icon" id="level-icon"></div>
+      <div>
+        <div class="level-title" id="level-title"></div>
+        <div class="level-desc" id="level-desc"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card"><div class="stat-val" id="r-ok"></div><div class="stat-lbl">正解</div></div>
+    <div class="stat-card"><div class="stat-val" id="r-ng"></div><div class="stat-lbl">不正解</div></div>
+    <div class="stat-card"><div class="stat-val" id="r-sk"></div><div class="stat-lbl">スキップ</div></div>
+  </div>
+
+  <div class="cat-section">
+    <p class="section-label" style="margin-bottom:.75rem">カテゴリ別正答率</p>
+    <div id="cat-list"></div>
+  </div>
+
+  <div class="cta-section">
+    <div id="send-status"></div>
+    <button class="btn-primary" onclick="goReview()">間違えた問題を復習する</button>
+    <button class="btn-primary" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)" onclick="goIntro()">最初からやり直す</button>
+    <p class="cta-note">診断結果は担当コンサルタントに送信済みです</p>
+  </div>
+</div>
+</div>
+
+<!-- ══ SCREEN: REVIEW ══ -->
+<div id="s-review" class="screen">
+<div class="card">
+  <div class="card-head">
+    <p class="eyebrow">Review</p>
+    <h2 class="title-lg" style="font-size:22px">復習：間違えた問題</h2>
+    <p class="title-sub">正解と解説を確認して理解を深めましょう。</p>
+  </div>
+  <div class="card-body">
+    <div id="review-list"></div>
+    <div class="btn-row">
+      <button class="btn-ghost" onclick="goResult()">結果に戻る</button>
+      <button class="btn-primary" onclick="goIntro()" style="flex:1.5">最初からやり直す</button>
+    </div>
+  </div>
+</div>
+</div>
+
+</div><!-- /wrap -->
+
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+/* ════════════════════════════════════════
+   EMAIL CONFIG
+   ※ EmailJS の Public Key / Service ID / Template ID を設定
+════════════════════════════════════════ */
+const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY';   // EmailJS > Account > Public Key
+const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID';   // EmailJS > Email Services
+const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';  // EmailJS > Email Templates
+const RECIPIENT_EMAIL     = 'rem.r.s.69@gmail.com';
+
+/* ════════════════════════════════════════
+   QUESTION BANK — 18問
+════════════════════════════════════════ */
+const Q=[
+/* M&Aプロセス基礎 */
+{id:1,cat:"M&Aプロセス",
+q:"M&Aの一般的なプロセスの順序として正しいものはどれか？",
+c:["最終契約 → DD → LOI → クロージング",
+   "LOI（意向表明）→ DD → 最終契約 → クロージング",
+   "DD → LOI → 最終契約 → クロージング",
+   "LOI → 最終契約 → DD → クロージング"],
+a:1,
+e:"標準的な流れは「LOI（意向表明）→ DD（デューデリジェンス）→ 最終契約締結 → クロージング（代金決済・株式移転）」。DDで問題が発覚した場合は条件変更・再交渉が入ることもある。"},
+
+{id:2,cat:"M&Aプロセス",
+q:"M&Aにおける「クロージング」とは何を意味するか？",
+c:["LOI（意向表明書）を提出する段階",
+   "デューデリジェンスが完了した段階",
+   "最終売買契約書に署名・押印する段階",
+   "売買代金の決済と株式移転が完了し、M&Aが法的に実行される段階"],
+a:3,
+e:"クロージングとは売買代金の支払いと株式・持分の移転が同時に完了し、M&Aが法的に成立する段階。「最終契約の署名（サイニング）」とは区別される。PMIはこのクロージング後から本格始動する。"},
+
+{id:3,cat:"M&Aプロセス",
+q:"「デューデリジェンス（DD）」の主な目的として正しいものはどれか？",
+c:["売り手の財務諸表を公開するための法的手続き",
+   "買い手が対象会社の実態（リスク・価値）を検証し、最終意思決定・条件調整の根拠を得るプロセス",
+   "M&A仲介業者が手数料を算定するための手続き",
+   "契約書の最終確認作業"],
+a:1,
+e:"DDは「買うかどうか・いくらで・どんな条件で」を判断するための調査プロセス。財務DD・法務DD・ビジネスDD・労務DD・税務DDなどに分かれる。DDで発見されたリスクはPMI計画の重要なインプットにもなる。"},
+
+{id:4,cat:"M&Aプロセス",
+q:"株式譲渡型M&Aで「簿外債務（オフバランス債務）」を引き継ぐリスクが高い理由はどれか？",
+c:["株式を取得しても負債は引き継がないルールがあるため",
+   "株式譲渡は会社（法人）ごと取得するため、帳簿上に現れない潜在的な債務（未払残業代・訴訟リスク等）も原則として引き継ぐことになるため",
+   "事業譲渡の方が簿外債務リスクが高いため",
+   "DDを実施すれば全ての簿外債務を排除できるため"],
+a:1,
+e:"株式譲渡は法人格ごと取得する手法のため、DDで発見できなかった潜在リスク（未払残業代・保証債務・訴訟リスク等）も引き継ぐ。これがPMI開始直後に発覚すると経営が大きく混乱する原因となる。"},
+
+/* PMI基礎・定義 */
+{id:5,cat:"PMI基礎",
+q:"中小PMIガイドライン（中小企業庁・2022年）が定義する「PMI」の正しい説明はどれか？",
+c:["M&A成立前の企業調査プロセスのこと",
+   "M&A成立後の一定期間（1年程度）に行う経営統合作業を狭義のPMIとし、成立前（プレPMI）から成立後の継続的取組（ポストPMI）までを含むプロセス全般を広義のPMIと定義している",
+   "M&Aに関連する全ての法律手続きのこと",
+   "M&A後の財務諸表の統合作業のみを指す"],
+a:1,
+e:"中小PMIガイドラインは①プレPMI（M&A成立前の準備）②PMI（成立後1年程度の集中実施期）③ポストPMI（その後の継続的取組）の3段階を包括してPMIプロセスと定義。M&Aのスタートラインはクロージングではなく、PMIプロセス完了後と位置づける。"},
+
+{id:6,cat:"PMI基礎",
+q:"PMIが「M&Aの成否を決める」と言われる理由として最も適切なものはどれか？",
+c:["PMIを実施するとM&Aコストを削減できるから",
+   "M&Aの目的（シナジー創出・事業成長等）を実現するのはクロージング後の統合プロセスであり、PMIが不十分だと買収の投資効果が得られないから",
+   "PMIは法律上義務付けられているから",
+   "PMIを行わないと買収価格が後から変動するから"],
+a:1,
+e:"M&AのクロージングはPMIの「スタートライン」に過ぎない。シナジーの実現・組織融合・人材の定着は、クロージング後のPMIの取り組みによって初めて実現する。PMIなきM&Aは単なる株式の購入にとどまる。"},
+
+{id:7,cat:"PMI基礎",
+q:"「100日プラン」がPMIで最重要視される理由はどれか？",
+c:["法律上クロージング後100日以内に統合を完了させる義務があるから",
+   "クロージング後の最初の100日が、従業員・顧客・取引先の信頼構築と事業安定化の最重要期間であり、この期間の行動がPMI全体の成否を左右するから",
+   "100日でシナジー効果を全て実現しなければならないから",
+   "仲介業者との契約期間が100日だから"],
+a:1,
+e:"PMIの「100日プラン」ではクロージング直後の①安心感の提供（雇用・取引継続の明言）②現状把握③クイックウィン（早期成果）の創出を優先的に実施する。この期間に信頼関係を構築できるかどうかが、その後のPMI推進力を大きく左右する。"},
+
+/* 信頼関係・人材 */
+{id:8,cat:"信頼関係・組織",
+q:"M&A後に売り手側従業員の離職が増加する主な原因として最も正しいものはどれか？",
+c:["給与が法律上自動的に下がるため",
+   "将来の雇用・処遇への不安、組織文化の変化、コミュニケーション不足から生じる不信感・モチベーション低下",
+   "M&A後は法律上一定期間の雇用継続義務がないため",
+   "買い手側が従業員を解雇する契約が一般的だから"],
+a:1,
+e:"M&A後の主要人材・幹部の離職は事業価値を直接毀損する。中小PMIガイドラインはこれを最大リスクの一つとして挙げており、早期に「雇用継続方針」「処遇・役割の明確化」を伝え、丁寧なコミュニケーションを継続することが離職防止の鍵。"},
+
+{id:9,cat:"信頼関係・組織",
+q:"「カルチャー（文化）統合」の失敗を招く典型的な原因はどれか？",
+c:["両社のオフィスが物理的に離れていること",
+   "買い手が「自社のやり方が正しい」という前提で一方的に文化変革を押しつけ、売り手側の強みや価値観を軽視・否定すること",
+   "従業員数が多すぎること",
+   "両社の主力商品が競合していること"],
+a:1,
+e:"ガイドラインは「譲受側経営者が売り手側の過去の取組や業績を否定的に発言したり態度に示すと、関係が大きく悪化する」と明記。まず相互理解・相互尊重から始め、両社の強みを活かした統合を進めることが成功の条件。"},
+
+{id:10,cat:"信頼関係・組織",
+q:"M&A成立後、売り手側経営者の「引き継ぎ期間」を事前に設定しなかった場合のリスクはどれか？",
+c:["のれんの償却期間が変わる",
+   "売り手側経営者の影響力が長期間残り、買い手が進めようとする改革への抵抗勢力になる、または逆に突然退職して業務が停滞するリスクがある",
+   "税務申告に影響する",
+   "クロージングの条件が変わる"],
+a:1,
+e:"中小PMIガイドラインは「譲渡側経営者の引き継ぎ期間を事前に定めていなかったため、長期にわたって影響力が残り改革の抵抗勢力になった」という失敗事例を紹介。在籍期間・役割・権限移譲のスケジュールを最終契約や引き継ぎ計画に明記することが重要。"},
+
+/* 経営統合 */
+{id:11,cat:"経営統合",
+q:"「プレPMI」（M&A成立前のPMIに関連する取組）として最も重要なものはどれか？",
+c:["M&A成立後にPMI計画を一から立案する",
+   "DD（デューデリジェンス）と並行してPMIの課題を洗い出し、クロージング後すぐに動けるよう統合方針・体制・優先事項を事前に準備しておくこと",
+   "クロージング前に全従業員に組織変更を通知する",
+   "バリュエーション（企業価値評価）を行う"],
+a:1,
+e:"ガイドラインはDDの段階でPMI課題を既に洗い出しておくことを推奨。プレPMIとしてPMI推進体制の設計・優先課題の整理・初日対応計画（Day1プラン）を準備しておくことで、クロージング後の初動を大幅にスムーズにできる。"},
+
+{id:12,cat:"経営統合",
+q:"中小PMIにおける「3つの統合領域」として中小PMIガイドラインが示しているものはどれか？",
+c:["財務統合・税務統合・法務統合",
+   "経営統合・業務統合・信頼関係構築",
+   "人事統合・IT統合・マーケティング統合",
+   "売上統合・コスト統合・キャッシュフロー統合"],
+a:1,
+e:"中小PMIガイドラインはPMIの取組を「経営統合（方針・ビジョン・管理体制の整備）」「業務統合（業務プロセス・ITシステム・財務管理の統合）」「信頼関係構築（従業員・顧客・取引先との関係維持）」の3領域に分類している。"},
+
+{id:13,cat:"経営統合",
+q:"PMI推進において「優先順位をつけて取り組む」ことが特に中小企業で重要な理由はどれか？",
+c:["中小企業はPMIを行う義務がないから",
+   "中小企業は経営資源（人員・資金・時間等）に制約があり、全てを同時並行で進めることが困難なため、DDで指摘された課題を出発点に重要度・緊急度で絞り込む必要があるから",
+   "統合作業は大企業に任せればよいから",
+   "優先順位をつけない方がスムーズに進むから"],
+a:1,
+e:"ガイドラインは「経営資源に制約のある中小企業では、何から取り組み、何を後回しにするか優先順位を付けることが必要」と明記。DDで指摘された課題から検討するとスムーズで、特に「PMI推進体制の確立・信頼関係構築・現状把握」はDay100までの最優先事項とされる。"},
+
+/* 業務統合 */
+{id:14,cat:"業務統合",
+q:"M&A後のITシステム統合で特に注意すべきことはどれか？",
+c:["即座に全システムを買い手のシステムに統一すべき",
+   "基幹システム（会計・在庫・顧客管理等）が異なる場合、データ移行・連携・カスタマイズに多大なコストと期間がかかるため、DDの段階でシステム状況を把握し、統合コストを計画に織り込むことが重要",
+   "ITシステムは統合しなくてよい",
+   "従業員が慣れるまでシステムを変えてはいけない"],
+a:1,
+e:"ITシステム統合はPMIで最もコスト・時間がかかる課題の一つ。特に中小企業ではレガシーシステムの活用も多く、移行・カスタマイズ・従業員習熟に想定外のコストが生じやすい。DDの段階でITシステムの実態把握と移行コスト見積もりを行うことが重要。"},
+
+{id:15,cat:"業務統合",
+q:"M&A後の「顧客・取引先への対応」でPMI初期に最優先すべきことはどれか？",
+c:["値引き交渉をすぐに開始する",
+   "クロージング直後にできるだけ早く主要顧客・取引先へ挨拶・説明を行い、取引継続の方針を明確に伝えて不安を解消すること",
+   "顧客への説明はしばらく後でよい",
+   "取引先の見直し・整理を優先する"],
+a:1,
+e:"M&A後の顧客・取引先の不安（「担当者が変わる」「会社の方針が変わる」等）を放置すると取引解消リスクが高まる。クロージング直後の早期訪問・挨拶・継続方針の明言が、事業価値の維持に直結する最重要PMI施策の一つ。"},
+
+/* シナジー・リスク */
+{id:16,cat:"シナジー・効果",
+q:"PMIにおける「シナジー効果」が実現するまでの期間の目安として正しいものはどれか？",
+c:["クロージング後1週間で実現する",
+   "クロージング後1ヶ月以内に必ず実現する",
+   "一般的に、PMIに取り組んでからシナジー等M&Aの成果が得られるまでには平均1年程度かかり、事業内容によっては数年かかることもある",
+   "シナジーはPMIに関係なく自然に発生する"],
+a:2,
+e:"シナジー実現には時間がかかる。M&A成立直後に成果が出ないと「このM&Aは必要だったのか」という空気が漂い、従業員のモチベーション低下につながりやすい（ガイドライン）。長期視点でPMIに取り組み、クイックウィン（早期小成果）で信頼感を維持することが重要。"},
+
+{id:17,cat:"シナジー・効果",
+q:"「キーマンリスク」がPMIで特に問題になる理由として正しいものはどれか？",
+c:["機械設備が老朽化するリスク",
+   "特定の個人（旧オーナー・幹部等）に顧客・ノウハウ・仕入先関係等の重要資産が集中しており、その人物が退職するとM&Aで取得した事業価値が大きく損なわれるリスク",
+   "主要取引先との契約が解除されるリスク",
+   "競合他社が台頭するリスク"],
+a:1,
+e:"中小企業では旧オーナーの個人的な人脈・スキル・信頼関係に事業が強く依存していることが多い。PMI初期に旧オーナーから後継体制へのナレッジ・関係性の移転（引き継ぎ）計画を具体化し、依存を段階的に解消することが重要。"},
+
+{id:18,cat:"PMI計画・実行",
+q:"「PMI推進体制」の構築において中小PMIガイドラインが特に重要とする役割分担はどれか？",
+c:["全ての意思決定を買い手の経営陣のみで行う",
+   "重要意思決定・企画推進・実務作業の3役割を適切に人材で分担し、経営資源が限られる中小企業では外部支援機関も活用しながら推進することが望ましい",
+   "売り手側が全てのPMI作業を担当する",
+   "PMI推進は専門業者に全て外注する"],
+a:1,
+e:"ガイドラインはPMI推進に必要な役割として「重要意思決定（経営者）」「企画・推進（プロジェクトマネジメント）」「実務作業（現場担当）」の3つを示す。中小企業では人員制約があるため兼務・外部支援機関の活用が有効で、PMI経験の乏しい企業は専門コンサルタントへの相談を推奨している。"}
+];
+
+const CAT_ORDER=["M&Aプロセス","PMI基礎","信頼関係・組織","経営統合","業務統合","シナジー・効果","PMI計画・実行"];
+
+/* ── STATE ── */
+let userName='', userCompany='', questions=[], current=0, answers=[];
+
+/* ── SCREENS ── */
+function show(s){document.querySelectorAll('.screen').forEach(e=>e.classList.remove('active'));document.getElementById('s-'+s).classList.add('active');window.scrollTo(0,0);}
+
+/* ── START ── */
+function handleStart(){
+  const n=document.getElementById('inp-name').value.trim();
+  const c=document.getElementById('inp-company').value.trim();
+  if(!n||!c){alert('お名前と会社名をご入力ください。');return;}
+  userName=n; userCompany=c;
+  questions=[...Q].sort(()=>Math.random()-.5);
+  answers=new Array(questions.length).fill(null);
+  current=0;
+  renderQ(0);
+  show('quiz');
+}
+
+/* ── RENDER QUESTION ── */
+function renderQ(i){
+  const q=questions[i],tot=questions.length;
+  document.getElementById('prog').style.width=((i/tot)*100)+'%';
+  document.getElementById('qnum').textContent=(i+1)+' / '+tot;
+  document.getElementById('qcat').textContent=q.cat;
+  document.getElementById('qtext').textContent=q.q;
+  const labs=['A','B','C','D'];
+  const ch=document.getElementById('choices');ch.innerHTML='';
+  q.c.forEach((txt,idx)=>{
+    const btn=document.createElement('button');
+    btn.className='choice';
+    btn.innerHTML=`<span class="ch-lbl">${labs[idx]}</span><span>${txt}</span>`;
+    if(answers[i]!==null){
+      btn.classList.add('locked');
+      if(idx===q.a)btn.classList.add(answers[i]===idx?'correct':'reveal');
+      if(answers[i]===idx&&idx!==q.a)btn.classList.add('wrong');
+    }else{btn.onclick=()=>doAnswer(i,idx);}
+    ch.appendChild(btn);
+  });
+  const eb=document.getElementById('expbox');
+  document.getElementById('exptext').textContent=q.e;
+  eb.classList.toggle('show',answers[i]!==null);
+  document.getElementById('btn-skip').style.display=answers[i]!==null?'none':'block';
+  document.getElementById('btn-next').style.display=answers[i]!==null?'block':'none';
+}
+
+function doAnswer(i,idx){
+  answers[i]=idx;
+  renderQ(i);
+}
+function doSkip(){answers[current]=-1;doNext();}
+function doNext(){
+  current++;
+  if(current>=questions.length){buildResult();return;}
+  renderQ(current);
+  document.getElementById('prog').style.width=((current/questions.length)*100)+'%';
+}
+
+/* ── BUILD RESULT ── */
+function buildResult(){
+  document.getElementById('prog').style.width='100%';
+  const tot=questions.length;
+  const ok=answers.filter((a,i)=>a===questions[i].a).length;
+  const ng=answers.filter((a,i)=>a!==null&&a!==-1&&a!==questions[i].a).length;
+  const sk=answers.filter(a=>a===-1||a===null).length;
+  const pct=Math.round((ok/tot)*100);
+
+  document.getElementById('r-pct').textContent=pct+'%';
+  document.getElementById('r-frac').textContent=ok+'/'+tot+'問';
+  document.getElementById('r-name').textContent=userName+' 様（'+userCompany+'）';
+  document.getElementById('r-ok').textContent=ok;
+  document.getElementById('r-ng').textContent=ng;
+  document.getElementById('r-sk').textContent=sk;
+
+  /* score message */
+  const msgs=[
+    ['診断完了','M&Aおよびには基礎の構築が必要です'],
+    ['診断完了','PMIの概念理解が深まりつつあります'],
+    ['診断完了','実務的なPMI知識が身についています'],
+    ['診断完了','PMIの高度な知識を持っています'],
+    ['診断完了','PMI知識は非常に高いレベルです']
+  ];
+  const mi=pct<40?0:pct<60?1:pct<75?2:pct<90?3:4;
+  document.getElementById('r-title').textContent=msgs[mi][0];
+  document.getElementById('r-sub').textContent=msgs[mi][1];
+
+  /* level card */
+  const levels=[
+    {cls:'level-lv1',icon:'📋',title:'Lv.1 ― 基礎構築フェーズ',
+     desc:'M&AおよびPMIの基本的な概念・プロセスの理解が必要な段階です。コンサルティングでは基礎知識のインプットから着実にスタートします。'},
+    {cls:'level-lv2',icon:'📘',title:'Lv.2 ― 知識習得フェーズ',
+     desc:'基礎的な理解はあるものの、実務的なPMI推進に必要な知識の定着と応用力の強化が課題です。'},
+    {cls:'level-lv3',icon:'⚙️',title:'Lv.3 ― 実践準備フェーズ',
+     desc:'PMIの全体像と主要課題を理解しており、実際の統合プロジェクトに参画できる知識水準です。実務演習でさらに強化できます。'},
+    {cls:'level-lv4',icon:'🚀',title:'Lv.4 ― 実践応用フェーズ',
+     desc:'高い知識水準をお持ちです。PMIプロジェクトのリーダーとして機能できるレベルで、応用・ケーススタディ中心の高度なプログラムをご提案します。'},
+    {cls:'level-lv5',icon:'🏆',title:'Lv.5 ― エキスパートフェーズ',
+     desc:'PMIに関する体系的・実践的な知識を高いレベルで保持しています。専門的なテーマ別深掘り・個社課題解決型のプログラムが最適です。'}
+  ];
+  const lv=levels[mi];
+  const lc=document.getElementById('level-card');
+  lc.className='level-card '+lv.cls;
+  document.getElementById('level-icon').textContent=lv.icon;
+  document.getElementById('level-title').textContent=lv.title;
+  document.getElementById('level-desc').textContent=lv.desc;
+
+  /* cat bars */
+  const cs={};
+  CAT_ORDER.forEach(c=>{cs[c]={ok:0,tot:0};});
+  questions.forEach((q,i)=>{if(!cs[q.cat])cs[q.cat]={ok:0,tot:0};cs[q.cat].tot++;if(answers[i]===q.a)cs[q.cat].ok++;});
+  const cl=document.getElementById('cat-list');cl.innerHTML='';
+  CAT_ORDER.forEach(cat=>{
+    const s=cs[cat];if(!s||s.tot===0)return;
+    const p=Math.round((s.ok/s.tot)*100);
+    cl.innerHTML+=`<div class="cat-row"><span class="cat-name">${cat}</span><div class="bar-wrap"><div class="bar-fill" style="width:${p}%"></div></div><span class="bar-pct">${p}%</span></div>`;
+  });
+
+  show('result');
+  sendResult(ok,tot,pct,lv.title);
+}
+
+/* ── SEND EMAIL ── */
+function sendResult(ok,tot,pct,levelTitle){
+  /* 問題ごとの詳細を組み立て */
+  const details=questions.map((q,i)=>{
+    const ua=answers[i]===-1||answers[i]===null?'スキップ':q.c[answers[i]];
+    const correct=answers[i]===q.a?'✅':'❌';
+    return `${correct} Q${i+1}[${q.cat}] ${q.q}\n   → ${ua}`;
+  }).join('\n');
+
+  const params={
+    to_email: RECIPIENT_EMAIL,
+    to_name: '担当コンサルタント',
+    from_name: userName,
+    company: userCompany,
+    score_pct: pct+'%',
+    score_frac: ok+'/'+tot+'問正解',
+    level: levelTitle,
+    details: details,
+    timestamp: new Date().toLocaleString('ja-JP'),
+    reply_to: RECIPIENT_EMAIL
+  };
+
+  /* EmailJS が初期化済みか確認してから送信 */
+  try{
+    emailjs.init({publicKey: EMAILJS_PUBLIC_KEY});
+    emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params)
+      .then(()=>{
+        document.getElementById('send-status').innerHTML=
+          '<div class="send-status send-ok">✓ 診断結果を担当コンサルタントに送信しました</div>';
+      })
+      .catch(err=>{
+        console.error('EmailJS error:',err);
+        /* fallback: mailto */
+        fallbackMailto(ok,tot,pct,levelTitle,details);
+      });
+  }catch(e){
+    console.error('EmailJS init error:',e);
+    fallbackMailto(ok,tot,pct,levelTitle,details);
+  }
+}
+
+function fallbackMailto(ok,tot,pct,levelTitle,details){
+  const subject=encodeURIComponent(`【PMI診断結果】${userName}様（${userCompany}）`);
+  const body=encodeURIComponent(
+    `PMI知識レベル診断結果\n\n`+
+    `お名前：${userName}\n会社名：${userCompany}\n`+
+    `スコア：${pct}%（${ok}/${tot}問正解）\nレベル：${levelTitle}\n`+
+    `実施日時：${new Date().toLocaleString('ja-JP')}\n\n`+
+    `【問題別結果】\n${details}`
+  );
+  const mailto=`mailto:${RECIPIENT_EMAIL}?subject=${subject}&body=${body}`;
+  document.getElementById('send-status').innerHTML=
+    `<div class="send-status send-fail" style="cursor:pointer" onclick="window.location.href='${mailto}'">
+      ⚠️ 自動送信できませんでした。<u>こちらをクリック</u>して手動で送信してください
+    </div>`;
+}
+
+/* ── REVIEW ── */
+function goReview(){
+  const rl=document.getElementById('review-list');rl.innerHTML='';
+  let any=false;
+  questions.forEach((q,i)=>{
+    if(answers[i]===q.a)return;
+    any=true;
+    const ua=(answers[i]===-1||answers[i]===null)?'スキップ':q.c[answers[i]];
+    const tag=(answers[i]===-1||answers[i]===null)?'SKIP':'不正解';
+    rl.innerHTML+=`<div class="review-card"><div class="rv-q">Q${i+1}. ${q.q}</div><div class="rv-row"><span class="rv-tag rv-ng">${tag}</span><span class="rv-ans">${ua}</span></div><div class="rv-row"><span class="rv-tag rv-ok">正解</span><span class="rv-ans">${q.c[q.a]}</span></div><div class="rv-exp">${q.e}</div></div>`;
+  });
+  if(!any)rl.innerHTML='<p style="color:#9a9790;font-size:14px;text-align:center;padding:2rem 0">全問正解です！素晴らしい知識水準です 🏆</p>';
+  show('review');
+}
+function goResult(){show('result');}
+function goIntro(){show('intro');}
+</script>
+</body>
+</html>
